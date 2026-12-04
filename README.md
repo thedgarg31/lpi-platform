@@ -1,3 +1,42 @@
+<div align="center">
+
+# 🧠 LifeAtlas LPI — Agentic Recommendation Engine
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-agent%20pipeline-1C3C3C?logo=langchain&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?logo=supabase&logoColor=white)
+![pytest](https://img.shields.io/badge/tests-164%20passing-0A9EDC?logo=pytest&logoColor=white)
+
+*Software Engineering Internship · WINNIO AB (LifeAtlas Platform) · May – Jul 2026*
+
+</div>
+
+> **This is my fork of the team repo [`LifeAtlas/lpi-platform`](https://github.com/LifeAtlas/lpi-platform).** The full project README follows below.
+
+### ⭐ My contributions (Daksh Garg)
+
+| Area | What I built | PR |
+|---|---|---|
+| **Agent orchestration** | 7-node LangGraph pipeline — `fetch → classify → reason → validate → enrich → fallback → finalise` — behind a FastAPI endpoint that **always returns 3 recommendation cards**, even when the LLM or Supabase fails | [#33](https://github.com/LifeAtlas/lpi-platform/pull/33) |
+| **Testing & reliability** | Grew the pytest suite from **21 → 164 passing tests**, 63/63 integration tests across Goals, Signals, Recommendations and Webhooks; fixed a wrong HTTP 422 constant (500s) and a rate-limit leak (429s mid-suite) | [#42](https://github.com/LifeAtlas/lpi-platform/pull/42) |
+| **Security integration** | HMAC-SHA256 verified webhook for ZeroClaw security-scan events — constant-time signature checks, payload normaliser, DB-level deduplication | [#53](https://github.com/LifeAtlas/lpi-platform/pull/53) |
+| **Architecture docs** | Goals × Signals × Recommendations integration diagrams (section 2 below) | [#42](https://github.com/LifeAtlas/lpi-platform/pull/42) |
+
+**Outcome:** 12 PRs merged through code review · rated 9.5/10 · ranked 2nd of 32 interns.
+
+```mermaid
+flowchart LR
+  F[fetch<br/>goals + signals] --> C[classify] --> R[reason<br/>LLM] --> V[validate]
+  V -- valid --> E[enrich] --> Z[finalise<br/>exactly 3 cards]
+  V -- invalid / LLM down --> FB[fallback<br/>cold-start cards] --> Z
+  F -- DB down --> FB
+```
+
+Key files: [`src/lpi/agent_pipeline.py`](src/lpi/agent_pipeline.py) · [`src/lpi/routers/webhooks.py`](src/lpi/routers/webhooks.py) · [`src/lpi/utils/zeroclaw_auth.py`](src/lpi/utils/zeroclaw_auth.py) · [`tests/`](tests/)
+
+---
+
 # LPI Platform — Life Programmable Interface
 
 > **Goal registry · Activity signals · AI-powered recommendations — built on the SMILE methodology** 
