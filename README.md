@@ -8,7 +8,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?logo=supabase&logoColor=white)
 ![pytest](https://img.shields.io/badge/tests-164%20passing-0A9EDC?logo=pytest&logoColor=white)
 
-*Software Engineering Internship · WINNIO AB (LifeAtlas Platform) · May – Jul 2026*
+*Software Engineering Internship · WINNIIO AB (LifeAtlas Platform) · May – Jul 2026*
 
 </div>
 
